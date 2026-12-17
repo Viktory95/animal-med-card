@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#1B1B1B" />
+
+            <ImageButton
+                android:id="@+id/btnEditAnimal"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_edit"
+                android:tint="@color/primary_dark"
+                android:contentDescription="Редактировать карточку" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSubHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textColor="#555555"
+            android:paddingTop="2dp" />
+
+        <TextView
+            android:id="@+id/tvOwner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textColor="#555555"
+            android:paddingTop="2dp"
+            android:paddingBottom="8dp" />
+
+        <LinearLayout style="@style/SectionHeader">
+            <TextView style="@style/SectionTitle" android:text="Прививки" />
+            <ImageButton android:id="@+id/btnAddVaccination" style="@style/AddIcon" android:contentDescription="Добавить прививку" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/containerVaccinations" style="@style/SectionContainer" />
+
+        <LinearLayout style="@style/SectionHeader">
+            <TextView style="@style/SectionTitle" android:text="Обработки от блох и гельминтов" />
+            <ImageButton android:id="@+id/btnAddTreatment" style="@style/AddIcon" android:contentDescription="Добавить обработку" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/containerTreatments" style="@style/SectionContainer" />
+
+        <LinearLayout style="@style/SectionHeader">
+            <TextView style="@style/SectionTitle" android:text="Обследования и заключения" />
+            <ImageButton android:id="@+id/btnAddExam" style="@style/AddIcon" android:contentDescription="Добавить обследование" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/containerExams" style="@style/SectionContainer" />
+
+        <LinearLayout style="@style/SectionHeader">
+            <TextView style="@style/SectionTitle" android:text="Расписание прививок и обработок" />
+            <ImageButton android:id="@+id/btnAddSchedule" style="@style/AddIcon" android:contentDescription="Добавить в расписание" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/containerSchedule" style="@style/SectionContainer" />
+
+        <LinearLayout style="@style/SectionHeader">
+            <TextView style="@style/SectionTitle" android:text="Приём лекарств" />
+            <ImageButton android:id="@+id/btnAddMedication" style="@style/AddIcon" android:contentDescription="Добавить лекарство" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/containerMedications" style="@style/SectionContainer" />
+
+        <View android:layout_width="match_parent" android:layout_height="24dp" />
+    </LinearLayout>
+</ScrollView>
