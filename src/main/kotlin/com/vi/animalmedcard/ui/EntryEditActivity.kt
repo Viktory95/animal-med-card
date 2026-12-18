@@ -283,7 +283,12 @@ class EntryEditActivity : Activity() {
                 setBackgroundColor(0x99000000.toInt())
                 layoutParams = FrameLayout.LayoutParams(dp(28), dp(28), Gravity.TOP or Gravity.END)
                 setOnClickListener {
-                    selectedImagePaths.removeAt(index)
+                    val removedPath = selectedImagePaths.removeAt(index)
+                    val persisted = entryId > 0L &&
+                            db.getExamImages(entryId).any { it.path == removedPath }
+                    if (!persisted) {
+                        FileStorage.deleteFile(this@EntryEditActivity, removedPath)
+                    }
                     renderSelectedImages()
                 }
             }
@@ -318,7 +323,7 @@ class EntryEditActivity : Activity() {
                 }
                 val oldPaths = db.getExamImages(examId).map { it.path }
                 db.replaceExamImages(examId, selectedImagePaths)
-                oldPaths.filter { it !in selectedImagePaths }.forEach { FileStorage.deleteFile(it) }
+                oldPaths.filter { it !in selectedImagePaths }.forEach { FileStorage.deleteFile(this, it) }
             }
             "schedule" -> {
                 val item = ScheduleItem(entryId, animalId, titleText, "Прививка/обработка", selectedDate, etDescription.text.toString().trim())

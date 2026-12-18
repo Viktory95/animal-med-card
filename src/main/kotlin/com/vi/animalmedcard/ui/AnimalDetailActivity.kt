@@ -151,8 +151,8 @@ class AnimalDetailActivity : Activity() {
                 onEdit = { openEntry("exam", item.id) },
                 onDelete = {
                     confirmDelete("Удалить обследование и все его снимки?") {
-                        db.getExamImages(item.id).forEach { FileStorage.deleteFile(it.path) }
-                        FileStorage.deleteFile(item.imagePath)
+                        db.getExamImages(item.id).forEach { FileStorage.deleteFile(this, it.path) }
+                        FileStorage.deleteFile(this, item.imagePath)
                         db.deleteExam(item.id)
                         renderExams()
                     }

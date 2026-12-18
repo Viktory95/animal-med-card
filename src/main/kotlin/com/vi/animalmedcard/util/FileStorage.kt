@@ -6,22 +6,40 @@ import java.io.File
 import java.util.UUID
 
 object FileStorage {
+    private const val EXAM_DIR = "exam_images"
+
+    fun examImagesDir(context: Context): File =
+        File(context.filesDir, EXAM_DIR).apply { mkdirs() }
+
     fun copyExamImage(context: Context, uri: Uri): String? {
         return try {
-            val dir = File(context.filesDir, "exam_images").apply { mkdirs() }
-            val file = File(dir, "${UUID.randomUUID()}.jpg")
+            val file = File(examImagesDir(context), "${UUID.randomUUID()}.jpg")
             context.contentResolver.openInputStream(uri)?.use { input ->
                 file.outputStream().use { output -> input.copyTo(output) }
             }
-            file.absolutePath
+            if (file.exists() && file.length() > 0L) {
+                file.absolutePath
+            } else {
+                file.delete()
+                null
+            }
         } catch (_: Exception) {
             null
         }
     }
 
-    fun deleteFile(path: String?) {
-        if (!path.isNullOrBlank()) {
-            runCatching { File(path).delete() }
+    fun isInternalFile(context: Context, path: String?): Boolean {
+        if (path.isNullOrBlank()) return false
+        return try {
+            val base = examImagesDir(context).canonicalPath + File.separator
+            File(path).canonicalPath.startsWith(base)
+        } catch (_: Exception) {
+            false
         }
+    }
+
+    fun deleteFile(context: Context, path: String?) {
+        if (!isInternalFile(context, path)) return
+        runCatching { File(path!!).delete() }
     }
 }
